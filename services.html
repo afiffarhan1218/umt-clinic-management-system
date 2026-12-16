@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Services | PKU Clinic Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Status Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div>
+                <span class="status-dot"></span>
+                <strong>PKU UMT Status:</strong> Open (08:00 AM – 05:00 PM)
+            </div>
+            <button onclick="copyEmergencyNumber()" id="hotline-btn" class="emergency-pill">
+                <i class="fa-solid fa-phone-volume"></i> Emergency: <strong>09-668 8999</strong>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="container nav-wrapper">
+            <a href="index.html" class="brand">
+                <svg viewBox="0 0 120 110" class="brand-logo" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="60,10 18,74 102,74" fill="#3B2378"/>
+                    <path d="M60,70 C60,56 59,46 60,34 M60,58 C51,54 45,48 43,40 M60,52 C69,48 75,41 77,33" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    <circle cx="88" cy="21" r="6.5" fill="#F59E0B"/>
+                    <path d="M6,74 C52,85 112,72 104,50 C96,42 98,53 84,63 C66,75 30,77 6,74 Z" fill="#C81E1E"/>
+                    <text x="60" y="102" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="27" fill="#3B2378">UMT</text>
+                </svg>
+                <div>
+                    <span class="brand-title">PKU CLINIC <span class="pku-badge">UMT</span></span>
+                    <span class="brand-sub">Pusat Kesihatan Universiti</span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html" class="active">Services</a>
+                <a href="doctor_schedule.html">Doctor Schedule</a>
+                <a href="appointment.html">Appointment</a>
+                <a href="medical_records.html">Medical Records</a>
+                <a href="contact.html">Contact</a>
+                <a href="gallery.html">Gallery</a>
+            </nav>
+
+            <div class="auth-nav-group" id="nav-auth-area">
+                <a href="login.html" class="btn-auth-outline">Login</a>
+                <a href="patient_registration.html" class="btn-auth-nav">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <span class="eyebrow">Clinical Offerings</span>
+            <h1>Medical Services Offered</h1>
+            <p>Browse outpatient, dental, preventive, and emergency healthcare services available at Pusat Kesihatan Universiti UMT.</p>
+        </div>
+    </section>
+
+    <!-- Medical Services Grid -->
+    <main class="section">
+        <div class="container">
+            <div class="filter-bar" role="group" aria-label="Filter medical services">
+                <button type="button" class="filter-btn active" onclick="filterServices('all', this)">All Services</button>
+                <button type="button" class="filter-btn" onclick="filterServices('clinical', this)">Clinical &amp; Dental</button>
+                <button type="button" class="filter-btn" onclick="filterServices('preventive', this)">Screening &amp; Vaccination</button>
+                <button type="button" class="filter-btn" onclick="filterServices('urgent', this)">Emergency</button>
+            </div>
+
+            <div class="grid-3" id="services-grid">
+                <!-- Service 1 -->
+                <article class="modern-card service-item" data-category="clinical">
+                    <span class="pill-tag">Outpatient Care</span>
+                    <h3 style="font-size: 18px; margin-bottom: 8px;">
+                        <i class="fa-solid fa-stethoscope" style="color: var(--teal-primary);"></i> General Consultation
+                    </h3>
+                    <p style="font-size: 13.5px; color: var(--ink-sub); margin-bottom: 18px;">
+                        Primary medical diagnosis, fever &amp; flu treatment, minor injury care, outpatient prescriptions, and verified digital Medical Certificates (MCs).
+                    </p>
+                    <a href="appointment.html" class="btn-primary" style="padding: 9px 16px; font-size: 12.5px;">Book Service</a>
+                </article>
+
+                <!-- Service 2 -->
+                <article class="modern-card service-item" data-category="clinical">
+                    <span class="pill-tag">Oral Health Unit</span>
+                    <h3 style="font-size: 18px; margin-bottom: 8px;">
+                        <i class="fa-solid fa-tooth" style="color: var(--umt-indigo);"></i> Dental Check-up
+                    </h3>
+                    <p style="font-size: 13.5px; color: var(--ink-sub); margin-bottom: 18px;">
+                        Routine dental examinations, ultrasonic scaling, restorative fillings, tooth extractions, and preventive oral hygiene counseling.
+                    </p>
+                    <a href="appointment.html" class="btn-primary" style="padding: 9px 16px; font-size: 12.5px;">Book Service</a>
+                </article>
+
+                <!-- Service 3 -->
+                <article class="modern-card service-item" data-category="preventive">
+                    <span class="pill-tag">Health Screening</span>
+                    <h3 style="font-size: 18px; margin-bottom: 8px;">
+                        <i class="fa-solid fa-heart-pulse" style="color: var(--teal-primary);"></i> Routine Check-up
+                    </h3>
+                    <p style="font-size: 13.5px; color: var(--ink-sub); margin-bottom: 18px;">
+                        New student admission medical check-ups, industrial training (Latihan Industri) health screening, blood pressure, and BMI monitoring.
+                    </p>
+                    <a href="appointment.html" class="btn-primary" style="padding: 9px 16px; font-size: 12.5px;">Book Service</a>
+                </article>
+
+                <!-- Service 4 -->
+                <article class="modern-card service-item" data-category="clinical">
+                    <span class="pill-tag">Referral &amp; Chronic Care</span>
+                    <h3 style="font-size: 18px; margin-bottom: 8px;">
+                        <i class="fa-solid fa-user-doctor" style="color: var(--umt-indigo);"></i> Specialist Care
+                    </h3>
+                    <p style="font-size: 13.5px; color: var(--ink-sub); margin-bottom: 18px;">
+                        Follow-up consultations for asthma, hypertension, dermatology, and direct referral coordination to Hospital Sultanah Nur Zahirah (HSNZ).
+                    </p>
+                    <a href="appointment.html" class="btn-primary" style="padding: 9px 16px; font-size: 12.5px;">Book Service</a>
+                </article>
+
+                <!-- Service 5 -->
+                <article class="modern-card service-item" data-category="urgent">
+                    <span class="pill-tag" style="background-color: #FEE2E2; color: #991B1B;">24/7 Urgent Care</span>
+                    <h3 style="font-size: 18px; margin-bottom: 8px;">
+                        <i class="fa-solid fa-truck-medical" style="color: var(--umt-crimson);"></i> Emergency
+                    </h3>
+                    <p style="font-size: 13.5px; color: var(--ink-sub); margin-bottom: 18px;">
+                        Immediate stabilization for acute injuries, severe allergic reactions, nebulizer therapy, and 24-hour UMT campus ambulance dispatch.
+                    </p>
+                    <button type="button" onclick="copyEmergencyNumber()" class="btn-danger-solid">Call 09-668 8999</button>
+                </article>
+
+                <!-- Service 6 -->
+                <article class="modern-card service-item" data-category="preventive">
+                    <span class="pill-tag">Immunization Unit</span>
+                    <h3 style="font-size: 18px; margin-bottom: 8px;">
+                        <i class="fa-solid fa-syringe" style="color: #B45309;"></i> Vaccination
+                    </h3>
+                    <p style="font-size: 13.5px; color: var(--ink-sub); margin-bottom: 18px;">
+                        Typhoid immunization for food handlers, seasonal influenza vaccines, and preventive travel health shots for mobility programs.
+                    </p>
+                    <a href="appointment.html" class="btn-primary" style="padding: 9px 16px; font-size: 12.5px;">Book Service</a>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span>&copy; 2026 PKU Clinic Management System (UMT). All rights reserved.</span>
+                <span>Universiti Malaysia Terengganu</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

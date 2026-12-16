@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | PKU Clinic Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Status Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div>
+                <span class="status-dot"></span>
+                <strong>PKU UMT Status:</strong> Open (08:00 AM – 05:00 PM)
+            </div>
+            <button onclick="copyEmergencyNumber()" id="hotline-btn" class="emergency-pill">
+                <i class="fa-solid fa-phone-volume"></i> Emergency: <strong>09-668 8999</strong>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="container nav-wrapper">
+            <a href="index.html" class="brand">
+                <svg viewBox="0 0 120 110" class="brand-logo" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="60,10 18,74 102,74" fill="#3B2378"/>
+                    <path d="M60,70 C60,56 59,46 60,34 M60,58 C51,54 45,48 43,40 M60,52 C69,48 75,41 77,33" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    <circle cx="88" cy="21" r="6.5" fill="#F59E0B"/>
+                    <path d="M6,74 C52,85 112,72 104,50 C96,42 98,53 84,63 C66,75 30,77 6,74 Z" fill="#C81E1E"/>
+                    <text x="60" y="102" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="27" fill="#3B2378">UMT</text>
+                </svg>
+                <div>
+                    <span class="brand-title">PKU CLINIC <span class="pku-badge">UMT</span></span>
+                    <span class="brand-sub">Pusat Kesihatan Universiti</span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="doctor_schedule.html">Doctor Schedule</a>
+                <a href="appointment.html">Appointment</a>
+                <a href="medical_records.html">Medical Records</a>
+                <a href="contact.html">Contact</a>
+                <a href="gallery.html">Gallery</a>
+            </nav>
+
+            <div class="auth-nav-group" id="nav-auth-area">
+                <a href="login.html" class="btn-auth-nav">Login</a>
+                <a href="patient_registration.html" class="btn-auth-outline">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Card -->
+    <main class="container">
+        <div class="auth-wrapper modern-card">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <span class="pill-tag">UMT Campus Portal Access</span>
+                <h1 style="font-size: 24px; margin-bottom: 4px;">Account Login</h1>
+                <p style="font-size: 13px; color: var(--ink-sub);">Sign in using your registered UMT Matric ID, Staff ID, or Doctor ID.</p>
+            </div>
+
+            <!-- Alert Message -->
+            <div id="auth-alert" class="alert-box"></div>
+
+            <!-- LOGIN FORM -->
+            <form onsubmit="handleLoginSubmit(event)">
+                <div class="form-group">
+                    <label for="login-role">Select User Role</label>
+                    <select id="login-role" class="form-control">
+                        <option value="patient">Patient (UMT Student / Staff)</option>
+                        <option value="doctor">Doctor / Medical Officer</option>
+                        <option value="admin">Clinic Staff / Admin</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-id">Matric / Staff / Doctor ID</label>
+                    <input type="text" id="login-id" class="form-control" required placeholder="e.g., S80645, DOC-01, or ADM-01" style="text-transform: uppercase;">
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" required placeholder="Enter your password (Demo: 123)">
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 8px;">
+                    <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                </button>
+
+                <p style="font-size: 13px; color: var(--ink-sub); text-align: center; margin-top: 16px;">
+                    Don't have a patient account yet?
+                    <a href="patient_registration.html" class="card-link">Register Here</a>
+                </p>
+
+                <div class="queue-meta-box" style="margin-top: 16px; text-align: center; font-size: 12px; color: var(--ink-faint);">
+                    <strong style="color: var(--ink-sub);">Demo Credentials (Password: 123):</strong><br>
+                    Student: <strong>S80645</strong> &nbsp;|&nbsp; Doctor: <strong>DOC-01</strong> &nbsp;|&nbsp; Staff: <strong>ADM-01</strong>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span>&copy; 2026 PKU Clinic Management System (UMT). All rights reserved.</span>
+                <span>Universiti Malaysia Terengganu</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
