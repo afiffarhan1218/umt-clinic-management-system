@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | PKU Clinic Management System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div><span class="status-dot"></span><strong>PKU UMT Status:</strong> Open (08:00 AM – 05:00 PM)</div>
+            <button type="button" onclick="copyEmergencyNumber()" id="hotline-btn" class="emergency-pill">
+                <i class="fa-solid fa-phone-volume"></i> Emergency: <strong>09-668 8999</strong>
+            </button>
+        </div>
+    </div>
+
+    <header class="main-header navbar navbar-expand-xl py-2">
+        <div class="container gap-2">
+            <a href="index.html" class="navbar-brand d-flex align-items-center gap-2 text-decoration-none m-0">
+                <svg viewBox="0 0 120 110" class="brand-logo" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="60,10 18,74 102,74" fill="#3B2378"/>
+                    <path d="M60,70 C60,56 59,46 60,34 M60,58 C51,54 45,48 43,40 M60,52 C69,48 75,41 77,33" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    <circle cx="88" cy="21" r="6.5" fill="#F59E0B"/>
+                    <path d="M6,74 C52,85 112,72 104,50 C96,42 98,53 84,63 C66,75 30,77 6,74 Z" fill="#C81E1E"/>
+                    <text x="60" y="102" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="27" fill="#3B2378">UMT</text>
+                </svg>
+                <div>
+                    <span class="brand-title">PKU CLINIC <span class="pku-badge">UMT</span></span>
+                    <span class="brand-sub">Pusat Kesihatan Universiti</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavCollapse" aria-controls="mainNavCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-between gap-2" id="mainNavCollapse">
+                <nav class="navbar-nav pku-nav-wrap mx-auto flex-wrap">
+                    <a class="nav-link" href="index.html">Home</a>
+                    <a class="nav-link active" href="about.html">About Us</a>
+                    <a class="nav-link" href="services.html">Services</a>
+                    <a class="nav-link" href="doctor_schedule.html">Doctor Schedule</a>
+                    <a class="nav-link" href="appointment.html">Appointment</a>
+                    <a class="nav-link" href="medical_records.html">Medical Records</a>
+                    <a class="nav-link" href="contact.html">Contact</a>
+                    <a class="nav-link" href="gallery.html">Gallery</a>
+                </nav>
+
+                <div class="d-flex flex-wrap align-items-center gap-2" id="nav-auth-area">
+                    <a href="login.html" class="btn btn-outline-secondary btn-sm fw-semibold px-3">Login</a>
+                    <a href="patient_registration.html" class="btn btn-pku-primary btn-sm px-3">Register</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <span class="eyebrow">Institutional Profile</span>
+            <h1>About UMT Health Centre (PKU)</h1>
+            <p>Delivering primary medical, dental, and preventive healthcare services for Universiti Malaysia Terengganu students and staff.</p>
+        </div>
+    </section>
+
+    <main class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6 d-flex flex-column gap-4">
+                    <article class="modern-card">
+                        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1000&q=80"
+                             alt="Pusat Kesihatan Universiti UMT"
+                             class="about-photo">
+                        <h2 class="h4 mb-2">Who We Are</h2>
+                        <p class="small text-secondary mb-2">
+                            <strong>Pusat Kesihatan Universiti (PKU)</strong> at Universiti Malaysia Terengganu supports undergraduate and postgraduate students, academic staff, and administrative personnel with on-campus primary care.
+                        </p>
+                        <p class="small text-secondary mb-0">
+                            Through the <strong>PKU Clinic Management System</strong>, clinic workflows are organized digitally for appointment booking, doctor duty schedules, consultation records, and digital Medical Certificates.
+                        </p>
+                    </article>
+
+                    <div class="row g-3">
+                        <div class="col-sm-4">
+                            <div class="modern-card text-center py-3">
+                                <h3 class="h4 mb-1" style="color: var(--teal-primary);">10,000+</h3>
+                                <p class="small text-secondary mb-0">Students &amp; Staff</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="modern-card text-center py-3">
+                                <h3 class="h4 mb-1" style="color: var(--umt-indigo);">6 Units</h3>
+                                <p class="small text-secondary mb-0">Clinical &amp; Dental</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="modern-card text-center py-3">
+                                <h3 class="h4 mb-1" style="color: var(--teal-primary);">24/7</h3>
+                                <p class="small text-secondary mb-0">Emergency Standby</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 d-flex flex-column gap-4">
+                    <article class="modern-card">
+                        <span class="pill-tag">Mission</span>
+                        <h3 class="h5 mb-2">Our Mission</h3>
+                        <p class="small text-secondary mb-0">
+                            To provide accessible, compassionate, and evidence-based primary medical and dental care while encouraging healthy campus habits across UMT.
+                        </p>
+                    </article>
+
+                    <article class="modern-card">
+                        <span class="pill-tag">Vision</span>
+                        <h3 class="h5 mb-2">Our Vision</h3>
+                        <p class="small text-secondary mb-0">
+                            To be a dependable university health centre recognized for orderly digital services, patient safety, and campus wellbeing.
+                        </p>
+                    </article>
+
+                    <article class="modern-card">
+                        <h3 class="h5 mb-3">
+                            <i class="fa-regular fa-clock" style="color: var(--teal-primary);"></i> Clinic Operating Hours
+                        </h3>
+                        <div class="about-hours-list">
+                            <div class="about-hours-row">
+                                <span>Monday – Thursday</span>
+                                <strong>8:00 AM – 5:00 PM</strong>
+                            </div>
+                            <div class="about-hours-row">
+                                <span>Friday (Morning)</span>
+                                <strong>8:00 AM – 12:15 PM</strong>
+                            </div>
+                            <div class="about-hours-row">
+                                <span>Friday (Afternoon)</span>
+                                <strong>2:45 PM – 5:00 PM</strong>
+                            </div>
+                            <div class="about-hours-row">
+                                <span>Weekend &amp; Public Holiday</span>
+                                <strong style="color: var(--umt-crimson);">Emergency On-Call Only</strong>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container d-flex flex-wrap justify-content-between gap-2 small">
+            <span>&copy; 2026 PKU Clinic Management System (UMT). All rights reserved.</span>
+            <span>Universiti Malaysia Terengganu</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="core.js"></script>
+</body>
+</html>

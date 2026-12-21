@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | PKU Clinic Management System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div><span class="status-dot"></span><strong>PKU UMT Status:</strong> Open (08:00 AM – 05:00 PM)</div>
+            <button type="button" onclick="copyEmergencyNumber()" id="hotline-btn" class="emergency-pill">
+                <i class="fa-solid fa-phone-volume"></i> Emergency: <strong>09-668 8999</strong>
+            </button>
+        </div>
+    </div>
+
+    <header class="main-header navbar navbar-expand-xl py-2">
+        <div class="container gap-2">
+            <a href="index.html" class="navbar-brand d-flex align-items-center gap-2 text-decoration-none m-0">
+                <svg viewBox="0 0 120 110" class="brand-logo" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="60,10 18,74 102,74" fill="#3B2378"/>
+                    <path d="M60,70 C60,56 59,46 60,34 M60,58 C51,54 45,48 43,40 M60,52 C69,48 75,41 77,33" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    <circle cx="88" cy="21" r="6.5" fill="#F59E0B"/>
+                    <path d="M6,74 C52,85 112,72 104,50 C96,42 98,53 84,63 C66,75 30,77 6,74 Z" fill="#C81E1E"/>
+                    <text x="60" y="102" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="27" fill="#3B2378">UMT</text>
+                </svg>
+                <div>
+                    <span class="brand-title">PKU CLINIC <span class="pku-badge">UMT</span></span>
+                    <span class="brand-sub">Pusat Kesihatan Universiti</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavCollapse" aria-controls="mainNavCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-between gap-2" id="mainNavCollapse">
+                <nav class="navbar-nav pku-nav-wrap mx-auto flex-wrap">
+                    <a class="nav-link" href="index.html">Home</a>
+                    <a class="nav-link" href="about.html">About Us</a>
+                    <a class="nav-link" href="services.html">Services</a>
+                    <a class="nav-link" href="doctor_schedule.html">Doctor Schedule</a>
+                    <a class="nav-link" href="appointment.html">Appointment</a>
+                    <a class="nav-link" href="medical_records.html">Medical Records</a>
+                    <a class="nav-link" href="contact.html">Contact</a>
+                    <a class="nav-link active" href="gallery.html">Gallery</a>
+                </nav>
+
+                <div class="d-flex flex-wrap align-items-center gap-2" id="nav-auth-area">
+                    <a href="login.html" class="btn btn-outline-secondary btn-sm fw-semibold px-3">Login</a>
+                    <a href="patient_registration.html" class="btn btn-pku-primary btn-sm px-3">Register</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <span class="eyebrow">Campus Facilities</span>
+            <h1>PKU Gallery</h1>
+            <p>Interior views of consultation rooms, dental unit, waiting lounge, and treatment facilities.</p>
+        </div>
+    </section>
+
+    <main class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <article class="modern-card gallery-card h-100">
+                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80" alt="Main Reception and Waiting Area">
+                        <span class="pill-tag mt-3">Reception</span>
+                        <h2 class="h6 fw-bold mb-1">Outpatient Waiting Lounge</h2>
+                        <p class="small text-secondary mb-0">Calm seating area near Rooms 1 &amp; 2 with queue display support.</p>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <article class="modern-card gallery-card h-100">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Dental Examination Room">
+                        <span class="pill-tag mt-3">Dental Unit</span>
+                        <h2 class="h6 fw-bold mb-1">Dental Treatment Bay</h2>
+                        <p class="small text-secondary mb-0">Equipped for check-ups, scaling, fillings, and oral care briefings.</p>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <article class="modern-card gallery-card h-100">
+                        <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=900&q=80" alt="Pharmacy and Dispensing Counter">
+                        <span class="pill-tag mt-3">Pharmacy</span>
+                        <h2 class="h6 fw-bold mb-1">Medication Dispensing</h2>
+                        <p class="small text-secondary mb-0">Prescription verification and dosage guidance after consultation.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container d-flex flex-wrap justify-content-between gap-2 small">
+            <span>&copy; 2026 PKU Clinic Management System (UMT). All rights reserved.</span>
+            <span>Universiti Malaysia Terengganu</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/core.js"></script>
+</body>
+</html>

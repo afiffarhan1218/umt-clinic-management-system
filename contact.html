@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | PKU Clinic Management System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div><span class="status-dot"></span><strong>PKU UMT Status:</strong> Open (08:00 AM – 05:00 PM)</div>
+            <button type="button" onclick="copyEmergencyNumber()" id="hotline-btn" class="emergency-pill">
+                <i class="fa-solid fa-phone-volume"></i> Emergency: <strong>09-668 8999</strong>
+            </button>
+        </div>
+    </div>
+
+    <header class="main-header navbar navbar-expand-xl py-2">
+        <div class="container gap-2">
+            <a href="index.html" class="navbar-brand d-flex align-items-center gap-2 text-decoration-none m-0">
+                <svg viewBox="0 0 120 110" class="brand-logo" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="60,10 18,74 102,74" fill="#3B2378"/>
+                    <path d="M60,70 C60,56 59,46 60,34 M60,58 C51,54 45,48 43,40 M60,52 C69,48 75,41 77,33" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    <circle cx="88" cy="21" r="6.5" fill="#F59E0B"/>
+                    <path d="M6,74 C52,85 112,72 104,50 C96,42 98,53 84,63 C66,75 30,77 6,74 Z" fill="#C81E1E"/>
+                    <text x="60" y="102" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="27" fill="#3B2378">UMT</text>
+                </svg>
+                <div>
+                    <span class="brand-title">PKU CLINIC <span class="pku-badge">UMT</span></span>
+                    <span class="brand-sub">Pusat Kesihatan Universiti</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavCollapse" aria-controls="mainNavCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-between gap-2" id="mainNavCollapse">
+                <nav class="navbar-nav pku-nav-wrap mx-auto flex-wrap">
+                    <a class="nav-link" href="index.html">Home</a>
+                    <a class="nav-link" href="about.html">About Us</a>
+                    <a class="nav-link" href="services.html">Services</a>
+                    <a class="nav-link" href="doctor_schedule.html">Doctor Schedule</a>
+                    <a class="nav-link" href="appointment.html">Appointment</a>
+                    <a class="nav-link" href="medical_records.html">Medical Records</a>
+                    <a class="nav-link active" href="contact.html">Contact</a>
+                    <a class="nav-link" href="gallery.html">Gallery</a>
+                </nav>
+
+                <div class="d-flex flex-wrap align-items-center gap-2" id="nav-auth-area">
+                    <a href="login.html" class="btn btn-outline-secondary btn-sm fw-semibold px-3">Login</a>
+                    <a href="patient_registration.html" class="btn btn-pku-primary btn-sm px-3">Register</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <span class="eyebrow">Campus Directory</span>
+            <h1>Contact PKU UMT</h1>
+            <p>Reach Pusat Kesihatan Universiti for general inquiries, referrals, or emergency assistance.</p>
+        </div>
+    </section>
+
+    <main class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5 d-flex flex-column gap-4">
+                    <div class="modern-card">
+                        <span class="pill-tag">Location &amp; Hotlines</span>
+                        <h2 class="h5 mb-3">Clinic Information</h2>
+                        <div class="summary-box small">
+                            <div class="mb-2"><strong>Address:</strong><br>Pusat Kesihatan Universiti, Universiti Malaysia Terengganu, 21030 Kuala Terengganu</div>
+                            <div class="mb-2"><strong>Emergency Line:</strong> 09-668 8999</div>
+                            <div class="mb-0"><strong>Email:</strong> clinic@umt.edu.my</div>
+                        </div>
+                    </div>
+
+                    <div class="map-frame-wrap">
+                        <iframe
+                            title="UMT Campus Map"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=103.081%2C5.401%2C103.102%2C5.414&amp;layer=mapnik"
+                            style="width: 100%; height: 100%; min-height: 280px; border: 0;"
+                            loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="modern-card">
+                        <span class="pill-tag">Send Message</span>
+                        <h2 class="h5 mb-3">Inquiry Form</h2>
+
+                        <div id="contact-alert" class="alert d-none" role="alert"></div>
+
+                        <form onsubmit="handleContactSubmit(event)">
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="contact-name" class="form-label small fw-semibold">Full Name *</label>
+                                    <input type="text" id="contact-name" class="form-control" required placeholder="Your name">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contact-email" class="form-label small fw-semibold">Email *</label>
+                                    <input type="email" id="contact-email" class="form-control" required placeholder="name@umt.edu.my">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="contact-topic" class="form-label small fw-semibold">Topic *</label>
+                                <select id="contact-topic" class="form-select">
+                                    <option value="Appointment Inquiry">Appointment Inquiry</option>
+                                    <option value="Medical Certificate Verification">Medical Certificate Verification</option>
+                                    <option value="Vaccination & Screening">Vaccination &amp; Screening</option>
+                                    <option value="General Feedback">General Feedback</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="contact-message" class="form-label small fw-semibold">Message *</label>
+                                <textarea id="contact-message" class="form-control" rows="4" required placeholder="Write your inquiry..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-pku-primary px-4 py-2">
+                                <i class="fa-regular fa-paper-plane me-1"></i> Submit Inquiry
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="admin-inbox-panel" class="modern-card mt-4 border-warning d-none">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <span class="badge text-bg-warning text-dark mb-1">Admin Inbox</span>
+                        <h2 class="h5 mb-0">Submitted Inquiries</h2>
+                    </div>
+                </div>
+                <div id="admin-inbox-list" class="d-flex flex-column gap-3"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container d-flex flex-wrap justify-content-between gap-2 small">
+            <span>&copy; 2026 PKU Clinic Management System (UMT). All rights reserved.</span>
+            <span>Universiti Malaysia Terengganu</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/contact.js"></script>
+</body>
+</html>
