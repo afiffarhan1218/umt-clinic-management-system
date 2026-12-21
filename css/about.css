@@ -1,0 +1,32 @@
+/* About Page Styles */
+.about-photo {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+.about-hours-list {
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+.about-hours-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.about-hours-row:last-child {
+    border-bottom: none;
+}
+
+.about-hours-row span {
+    color: var(--ink-sub);
+}
